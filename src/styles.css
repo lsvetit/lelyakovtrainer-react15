@@ -585,6 +585,18 @@ details p {
   height: 12px;
 }
 
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1rem;
+}
+
+.table-scroll table {
+  margin-bottom: 0;
+  min-width: 420px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -655,6 +667,12 @@ thead th {
   #sidebar {
     position: static;
   }
+
+  th,
+  td {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.875rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -667,16 +685,4 @@ thead th {
   *::after {
     transition: none !important;
   }
-}
-html,
-body {
-  max-width: 100%;
-  overflow-x: hidden;
-}
-
-table {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }

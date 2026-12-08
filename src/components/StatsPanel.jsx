@@ -100,35 +100,37 @@ export default function StatsPanel({ tasks = [] }) {
         label="Общий прогресс"
       />
 
-      <table>
-        <caption>Прогресс по темам</caption>
-        <thead>
-          <tr>
-            <th scope="col">Тема</th>
-            <th scope="col">Решено</th>
-            <th scope="col">Всего</th>
-            <th scope="col">Попыток</th>
-          </tr>
-        </thead>
-        <tbody>
-          {summary.topics.map((row) => (
-            <tr key={row.topic}>
-              <th scope="row">{row.topic}</th>
-              <td>{row.solved}</td>
-              <td>{row.total}</td>
-              <td>{row.attempts}</td>
+      <div className="table-scroll">
+        <table>
+          <caption>Прогресс по темам</caption>
+          <thead>
+            <tr>
+              <th scope="col">Тема</th>
+              <th scope="col">Решено</th>
+              <th scope="col">Всего</th>
+              <th scope="col">Попыток</th>
             </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr>
-            <th scope="row">Итого</th>
-            <td>{summary.solvedCount}</td>
-            <td>{summary.total}</td>
-            <td>{summary.attemptsCount}</td>
-          </tr>
-        </tfoot>
-      </table>
+          </thead>
+          <tbody>
+            {summary.topics.map((row) => (
+              <tr key={row.topic}>
+                <th scope="row">{row.topic}</th>
+                <td>{row.solved}</td>
+                <td>{row.total}</td>
+                <td>{row.attempts}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Итого</th>
+              <td>{summary.solvedCount}</td>
+              <td>{summary.total}</td>
+              <td>{summary.attemptsCount}</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
 
       <div className="stats-actions">
         <button type="button" onClick={handleExportCsv}>
