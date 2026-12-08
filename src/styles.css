@@ -37,6 +37,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -45,6 +46,7 @@ body {
   line-height: 1.5;
   background: var(--bg);
   color: var(--fg);
+  overflow-x: clip;
 }
 
 img,
@@ -84,7 +86,7 @@ select {
 .layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 240px minmax(0, 1fr);
   grid-template-areas:
     "header header"
     "sidebar main"
@@ -96,7 +98,7 @@ select {
 }
 
 .layout--single-col {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     "header"
     "main"
@@ -114,6 +116,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  min-width: 0;
 }
 
 header h1 {
@@ -184,6 +187,7 @@ header nav a:hover,
   align-self: start;
   position: sticky;
   top: 1rem;
+  min-width: 0;
 }
 
 #sidebar h2 {
@@ -214,6 +218,7 @@ main {
   display: grid;
   gap: 1.25rem;
   align-content: start;
+  min-width: 0;
 }
 
 section h2 {
@@ -226,6 +231,7 @@ section h2 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
+  min-width: 0;
 }
 
 footer {
@@ -234,6 +240,7 @@ footer {
   padding: 0.75rem;
   color: var(--fg);
   opacity: 0.85;
+  min-width: 0;
 }
 
 .scroll-top {
@@ -587,14 +594,15 @@ details p {
 
 .table-scroll {
   width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   margin-bottom: 1rem;
 }
 
 .table-scroll table {
+  width: 100%;
   margin-bottom: 0;
-  min-width: 420px;
 }
 
 table {
@@ -656,12 +664,17 @@ thead th {
    ========================================= */
 @media (max-width: 768px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "header"
       "sidebar"
       "main"
       "footer";
+    padding: 0.75rem;
+  }
+
+  .panel {
+    padding: 0.85rem;
   }
 
   #sidebar {
@@ -670,8 +683,33 @@ thead th {
 
   th,
   td {
-    padding: 0.45rem 0.5rem;
-    font-size: 0.875rem;
+    padding: 0.45rem 0.45rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .table-scroll table {
+    table-layout: fixed;
+    width: 100%;
+  }
+
+  th,
+  td {
+    padding: 0.35rem 0.25rem;
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  th:first-child,
+  td:first-child {
+    width: 37%;
+  }
+
+  th:not(:first-child),
+  td:not(:first-child) {
+    width: 21%;
+    text-align: center;
   }
 }
 
@@ -684,19 +722,5 @@ thead th {
   *::before,
   *::after {
     transition: none !important;
-  }
-}
-@media (max-width: 768px) {
-  .table-scroll table {
-    table-layout: fixed;
-    width: 100%;
-    min-width: 0;
-  }
-
-  th,
-  td {
-    padding: 0.4rem 0.35rem;
-    font-size: 0.78rem;
-    overflow-wrap: anywhere;
   }
 }
