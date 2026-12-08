@@ -686,3 +686,17 @@ thead th {
     transition: none !important;
   }
 }
+@media (max-width: 768px) {
+  .table-scroll table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
+  }
+}
